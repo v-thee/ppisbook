@@ -19,11 +19,11 @@ const U = DEMO_USERS;
 const C = (u, text, time) => ({ author: U[u], text, time });
 
 const DEMO_POSTS = [
-  { user: "ares", tagged: ["ashe"], time: "Just now", likes: 385, tops: ["love", "like", "wow"], shares: 4, cextra: 67,
+  { user: "ares", tagged: ["ashe"], time: "2h", likes: 385, tops: ["love", "like", "wow"], shares: 4, cextra: 67,
     text: "Dati kwek-kwek at pitas na santan lang to eh. Happy 8th anniversary 💏♥",
     photos: [IMG("ashe-ares-post1.jpg"), IMG("ashe-ares-post2.jpg")],
     comments: [] },
-  { user: "council", time: "1h", likes: 482, tops: ["like", "love"], shares: 37, cextra: 21,
+  { user: "council", time: "4h", likes: 482, tops: ["like", "love"], shares: 37, cextra: 21,
     text: "📢 ANNOUNCEMENT: The Supreme Student Council invites everyone to the PPIS Foundation Week opening ceremony this Friday, 7:30 AM at the quadrangle. Wear your class shirts and your best smile! Let's make this week unforgettable. 💜",
     comments: [C("mady", "Can't wait!! 💜", "50m"), C("karen", "Is attendance required po?", "42m"), C("council", "Yes po, attendance will be checked per section.", "35m"), C("junjun", "See you there!", "20m")] },
   { user: "minghao", time: "3h", likes: 215, tops: ["like", "love", "wow"], shares: 9, cextra: 6,
