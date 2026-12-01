@@ -30,6 +30,7 @@ input, textarea { font-family: inherit; }
 /* ---------- Loading screen ---------- */
 #loader { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
   background: radial-gradient(circle at 50% 40%, var(--brand-100), #fff 65%); transition: opacity .6s ease, transform .6s ease, visibility .6s; }
+html.skip-loader #loader { display: none; }
 #loader.done { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
 .book { width: 110px; height: 80px; position: relative; perspective: 500px; animation: bookFloat 2.4s ease-in-out infinite; }
 .book .cover { position: absolute; inset: 0; background: var(--brand); border-radius: 8px; box-shadow: var(--shadow-lg); }

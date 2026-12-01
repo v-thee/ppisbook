@@ -1,0 +1,51 @@
+/* PPISBOOK — profile, friends, settings */
+.page { max-width: 1040px; margin: 0 auto; padding: 16px; }
+.page h1 { margin: 4px 0 14px; color: var(--brand); font-size: 26px; }
+.page h2.sec { margin: 22px 0 10px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.count { background: var(--brand); color: #fff; font-size: 12px; border-radius: 99px; padding: 2px 9px; }
+.page-search { width: 100%; max-width: 420px; border: 0; background: rgba(255,255,255,.8); border-radius: 99px; padding: 11px 18px; font-size: 15px; box-shadow: var(--shadow); }
+.page-search:focus { outline: 2px solid rgba(51,0,114,.3); }
+
+/* profile */
+.p-top { overflow: hidden; padding: 0; }
+.p-cover { height: 300px; background: linear-gradient(135deg, #330072, #8a4fe0 70%, #c9a8f5) center / cover no-repeat; }
+.p-head { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; padding: 0 24px 20px; margin-top: -64px; }
+.p-avatar { width: 150px !important; height: 150px !important; font-size: 60px !important; border: 5px solid #fff; box-shadow: var(--shadow-lg); object-fit: cover; }
+.p-id { flex: 1; min-width: 200px; padding-bottom: 6px; }
+.p-id h1 { margin: 0; font-size: 28px; }
+.p-id small { color: var(--gray-500); font-size: 15px; }
+.p-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 8px; }
+.p-actions .btn { display: inline-flex; align-items: center; gap: 6px; }
+.p-body { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.intro h3 { margin: 0 0 10px; }
+.intro p { margin: 8px 0; display: flex; gap: 10px; align-items: flex-start; }
+.intro .ic { flex-shrink: 0; color: var(--gray-500); }
+.p-posts { display: flex; flex-direction: column; gap: 16px; }
+.p-posts .post:hover { transform: none; }
+
+/* friends */
+.f-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.f-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 18px 12px; }
+.f-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(51,0,114,.16); }
+.f-card .avatar, .f-card .avatar-initial { width: 84px !important; height: 84px !important; font-size: 36px !important; }
+.f-name { font-weight: 700; color: var(--text); margin-top: 6px; }
+.f-card small { color: var(--gray-500); }
+.f-actions { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 10px; }
+.f-actions .btn { width: 100%; text-align: center; padding: 9px; font-size: 14px; display: block; }
+.empty-line { color: var(--gray-500); padding: 14px 4px; }
+
+/* settings */
+.set-card { margin-bottom: 16px; }
+.set-card h3 { margin: 0 0 14px; color: var(--brand); }
+.set-media { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.set-cover { width: 100%; height: 150px; border-radius: 14px; background: linear-gradient(135deg, #330072, #8a4fe0) center / cover; margin-bottom: 10px; }
+.set-card textarea.input { resize: vertical; min-height: 90px; }
+.row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 800px) {
+  .p-cover { height: 180px; }
+  .p-head { margin-top: -50px; padding: 0 14px 16px; }
+  .p-avatar { width: 110px !important; height: 110px !important; font-size: 44px !important; }
+  .p-body { grid-template-columns: 1fr; }
+  .page { padding: 10px 10px 76px; }
+}

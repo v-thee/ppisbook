@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friends — PPISBOOK</title>
+  <script src="js/loader.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/feed.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/glass.css">
+</head>
+<body>
+  <div id="loader">
+    <div class="book"><div class="cover"></div><div class="spine"></div><div class="page"></div><div class="page"></div><div class="page"></div><div class="p-letter">P</div></div>
+    <div class="loader-word"><span style="animation-delay:.1s">P</span><span style="animation-delay:.18s">P</span><span style="animation-delay:.26s">I</span><span style="animation-delay:.34s">S</span><span style="animation-delay:.42s">B</span><span style="animation-delay:.5s">O</span><span style="animation-delay:.58s">O</span><span style="animation-delay:.66s">K</span></div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-tag">Connecting people, one page at a time</div>
+  </div>
+  <header class="navbar" id="navbar"></header>
+  <main class="page">
+    <h1>Friends</h1>
+    <input class="page-search" id="people-q" type="search" placeholder="Search people by name or username" autocomplete="off">
+    <div id="friends-root"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/friends.js"></script>
+</body>
+</html>

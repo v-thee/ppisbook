@@ -29,14 +29,16 @@
 .t-photo { color: #2fb36d; display: grid; } .t-video { color: #e0405a; display: grid; }
 
 /* post card */
-.post { padding: 14px 16px 8px; position: relative; overflow: hidden; border: 1px solid rgba(51,0,114,.08); }
-.post::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--brand), #a46de6, transparent 70%); opacity: .75; }
-.post:hover { box-shadow: 0 14px 38px rgba(51,0,114,.16); transform: translateY(-1px); }
+.post { padding: 14px 16px 8px; }
+.post:hover { box-shadow: 0 12px 34px rgba(51,0,114,.14); }
 .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .post-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.post-who b { display: flex; align-items: center; gap: 5px; font-size: 15px; }
-.post-who > span:not(:last-child) { color: var(--brand); font-weight: 700; font-size: 13px; margin-top: 1px; }
-.post-who span { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--gray-500); }
+.post-byline { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px; white-space: nowrap; font-size: 14px; }
+.post-byline strong { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+.post-byline a { color: inherit; text-decoration: none; }
+.post-byline a:hover { text-decoration: underline; }
+.post-byline .byline-with { display: inline; font-size: 13px; font-weight: 400; color: var(--gray-500); }
+.post-who .post-meta { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--gray-500); }
 .vf { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--brand); color: #fff; }
 .vf svg { stroke-width: 3; }
 .post-text { white-space: pre-wrap; word-wrap: break-word; font-size: 15.5px; margin-bottom: 10px; }
@@ -44,7 +46,7 @@
 .icon-btn.sm { width: 34px; height: 34px; }
 
 /* media */
-.m-grid { display: grid; gap: 4px; margin: 4px -16px 10px; overflow: hidden; border-radius: 14px; background: #e9e1f6; box-shadow: inset 0 0 0 1px rgba(51,0,114,.06); }
+.m-grid { display: grid; gap: 3px; margin: 0 -16px 8px; overflow: hidden; }
 .shared .m-grid { margin: 0 -14px -1px; }
 .m-grid.n1 { grid-template-columns: 1fr; }
 .m-grid.n2, .m-grid.n4 { grid-template-columns: 1fr 1fr; }
@@ -63,15 +65,7 @@
 /* stats + actions */
 .stats { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--gray-500); padding: 4px 0 8px; }
 .rx { display: flex; align-items: center; }
-.rx i { font-style: normal; width: 25px; height: 25px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(51,0,114,.14); margin-right: -4px; color: var(--brand); }
-.rx i svg { stroke-width: 2.2; }
-.rx i.rx-love, .react-love { --reaction: #ed4057; --reaction-bg: #fff0f2; }
-.rx i.rx-haha, .react-haha { --reaction: #d78a00; --reaction-bg: #fff6d8; }
-.rx i.rx-wow, .react-wow { --reaction: #7152cf; --reaction-bg: #f1edff; }
-.rx i.rx-sad, .react-sad { --reaction: #397cc7; --reaction-bg: #eaf4ff; }
-.rx i.rx-angry, .react-angry { --reaction: #db473e; --reaction-bg: #fff0ec; }
-.rx i.rx-like, .react-like { --reaction: #287be0; --reaction-bg: #eaf3ff; }
-.rx i[class*="rx-"] { color: var(--reaction); }
+.rx i { font-style: normal; font-size: 15px; width: 22px; height: 22px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; margin-right: -4px; }
 .rx em { font-style: normal; margin-left: 10px; }
 .link { background: none; border: 0; color: inherit; padding: 0; font-size: inherit; }
 .link:hover { text-decoration: underline; }
@@ -83,27 +77,12 @@
 .act:active { transform: scale(.92); }
 .act.on { color: var(--brand); }
 .act .em { font-style: normal; font-size: 19px; }
-.reaction-selected { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #eaf3ff; color: #287be0; animation: reaction-pop .28s cubic-bezier(.2,.8,.2,1); }
-.reaction-selected.rx-love { color: #ed4057; background: #fff0f2; }
-.reaction-selected.rx-haha { color: #d78a00; background: #fff6d8; }
-.reaction-selected.rx-wow { color: #7152cf; background: #f1edff; }
-.reaction-selected.rx-sad { color: #397cc7; background: #eaf4ff; }
-.reaction-selected.rx-angry { color: #db473e; background: #fff0ec; }
-@keyframes reaction-pop { 0% { transform: scale(.65) rotate(-12deg); } 75% { transform: scale(1.16) rotate(4deg); } 100% { transform: scale(1); } }
-.react-pop { position: absolute; bottom: calc(100% + 7px); left: 0; display: none; gap: 5px; padding: 8px; border: 1px solid rgba(51,0,114,.08); border-radius: 20px; background: rgba(255,255,255,.96); backdrop-filter: blur(18px); box-shadow: 0 12px 36px rgba(35,12,70,.2); z-index: 20; }
-.react-pop::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+.react-pop { position: absolute; bottom: 100%; left: 0; display: none; gap: 2px; padding: 6px 8px; margin-bottom: 4px; border-radius: 99px; background: rgba(255,255,255,.92); backdrop-filter: blur(14px); box-shadow: var(--shadow-lg); z-index: 20; }
+.react-pop::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
 .act-wrap:hover .react-pop, .act-wrap.show .react-pop { display: flex; animation: pop .18s ease; }
-.react-pop button { position: relative; border: 0; background: none; width: 47px; min-width: 47px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px 2px 2px; border-radius: 14px; color: var(--reaction, var(--brand)); transition: transform .18s cubic-bezier(.2,.8,.2,1), background .18s; }
-.react-pop button > span { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; background: var(--reaction-bg, #f1edff); }
-.react-pop button svg { stroke-width: 2.1; }
-.react-pop button small { font-size: 10px; line-height: 1; font-weight: 700; color: #635b70; }
-.react-pop button:hover { transform: translateY(-7px) scale(1.12); background: transparent; }
-.react-pop button:hover > span { box-shadow: 0 5px 13px rgba(51,0,114,.18); }
-.react-pop button:active { transform: translateY(-3px) scale(.98); }
-@media (prefers-reduced-motion: reduce) {
-  .reaction-selected, .act-wrap:hover .react-pop, .act-wrap.show .react-pop { animation: none; }
-  .react-pop button { transition: none; }
-}
+.react-pop button { border: 0; background: none; font-size: 28px; padding: 2px 4px; border-radius: 50%; transition: transform .15s; }
+.react-pop button:hover { transform: scale(1.45) translateY(-6px); }
+.react-pop button:active { transform: scale(1.2); }
 
 /* comments */
 .comments { padding: 8px 0 10px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(51,0,114,.1); }

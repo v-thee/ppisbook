@@ -1,7 +1,11 @@
 // Login + registration (Supabase Auth). Used by login.html and register.html.
 (async function () {
   const { data: { session } } = await sb.auth.getSession();
-  if (session) { location.replace("index.html"); return; }
+  if (session) {
+    sessionStorage.setItem("ppisbook:show-loader", "1");
+    location.replace("index.html");
+    return;
+  }
   PPIS.hideLoader();
 
   const msg = document.getElementById("form-msg");
@@ -20,6 +24,7 @@
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) { busy(btn, false, "Log in"); return show(error.message === "Email not confirmed" ? "Please confirm your email first, then log in." : "Incorrect email or password.", "error"); }
       show("Welcome back!", "success");
+      sessionStorage.setItem("ppisbook:show-loader", "1");
       location.href = "index.html";
     });
   }
@@ -43,7 +48,11 @@
       if (taken) { busy(btn, false, "Create account"); return show("That username is already taken.", "error"); }
       const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, username } } });
       if (error) { busy(btn, false, "Create account"); return show(error.message, "error"); }
-      if (data.session) { show("Account created! Redirecting…", "success"); location.href = "index.html"; }
+      if (data.session) {
+        show("Account created! Redirecting…", "success");
+        sessionStorage.setItem("ppisbook:show-loader", "1");
+        location.href = "index.html";
+      }
       else { busy(btn, false, "Create account"); show("Account created! Check your email to confirm, then log in.", "success"); }
     });
   }

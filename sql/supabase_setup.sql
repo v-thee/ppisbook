@@ -54,7 +54,7 @@ create table if not exists public.reactions (
   id uuid primary key default gen_random_uuid(),
   post_id uuid not null references public.posts(id) on delete cascade,
   user_id uuid not null references public.profiles(id) on delete cascade,
-  type text not null default 'like' check (type in ('like','love','haha','wow','sad','angry')),
+  type text not null default 'like' check (type in ('like','love','care','haha','wow','sad','angry')),
   created_at timestamptz not null default now(),
   unique (post_id, user_id)
 );

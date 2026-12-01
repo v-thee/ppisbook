@@ -5,8 +5,8 @@
   const { user, profile } = await PPIS.initProtected(tab);
   const { esc, ic, timeAgo, toast, avatarHTML } = PPIS;
 
-  const REACTION_ICONS = { like: "like", love: "love", haha: "haha", wow: "wow", sad: "sad", angry: "angry" };
-  const LABEL = { like: "Like", love: "Love", haha: "Haha", wow: "Wow", sad: "Sad", angry: "Angry" };
+  const EMOJI = { like: "👍", love: "❤️", care: "🤗", haha: "😆", wow: "😮", sad: "😢", angry: "😡" };
+  const LABEL = { like: "Like", love: "Love", care: "Care", haha: "Haha", wow: "Wow", sad: "Sad", angry: "Angry" };
   let posts = [], query = params.get("q") || "";
   const byId = (id) => posts.find((p) => p.id === id);
   const firstName = profile.full_name.split(" ")[0];
@@ -15,14 +15,17 @@
   const LEFT = [["friends", "Friends"], ["groups", "Groups"], ["marketplace", "Marketplace", "market"], ["watch", "Watch"], ["memories", "Memories"], ["saved", "Saved"], ["pages", "Pages"], ["events", "Events"], ["gaming", "Gaming"]];
   document.getElementById("left-side").innerHTML =
     `<a class="side-item me" href="profile.html?u=${encodeURIComponent(profile.username)}">${avatarHTML(profile)}<span>${esc(profile.full_name)}</span></a>` +
-    LEFT.map(([k, t, i]) => `<a class="side-item ${tab === k ? "active" : ""}" href="index.html?tab=${k}"><span class="side-ic">${ic(i || k, 22)}</span><span>${t}</span></a>`).join("") +
+    LEFT.map(([k, t, i]) => `<a class="side-item ${tab === k ? "active" : ""}" href="${k === "friends" ? "friends.html" : "index.html?tab=" + k}"><span class="side-ic">${ic(i || k, 22)}</span><span>${t}</span></a>`).join("") +
     `<a class="side-item" href="messages.html"><span class="side-ic">${ic("msg", 22)}</span><span>Messenger</span></a>`;
 
   async function loadContacts() {
     const { data } = await sb.from("profiles").select("id,username,full_name,avatar_url").neq("id", user.id).order("created_at", { ascending: false }).limit(10);
     const real = (data || []).map((p) => ({ ...p, href: `profile.html?u=${encodeURIComponent(p.username)}` }));
     const names = new Set(real.map((p) => p.full_name));
-    const demo = Object.values(DEMO_USERS).filter((u) => !u.verified && !names.has(u.name)).map((u) => ({ full_name: u.name, avatar_url: u.avatar_url }));
+    const demo = Object.values(DEMO_USERS).filter((u) => !u.verified && !names.has(u.name)).map((u) => ({
+      full_name: u.name, avatar_url: u.avatar_url,
+      href: u.username ? `profile.html?u=${encodeURIComponent(u.username)}` : null,
+    }));
     document.getElementById("right-side").innerHTML = `<h4 class="side-title">Contacts</h4>` +
       [...real, ...demo].slice(0, 12).map((c) => `<${c.href ? `a href="${c.href}"` : "div"} class="contact">${avatarHTML(c)}<span class="dot"></span><span>${esc(c.full_name)}</span></${c.href ? "a" : "div"}>`).join("");
   }
@@ -83,23 +86,31 @@
     const cc = (p.loaded ? p.comments.length : p.commentCount) + p.cextra;
     const own = !p.demo && p.author.id === user.id;
     const name = p.author.full_name || p.author.name;
+    const authorName = p.author.username
+      ? `<a href="profile.html?u=${encodeURIComponent(p.author.username)}">${esc(name)}</a>`
+      : esc(name);
     const tagged = p.tagged?.length
-      ? `<span>with ${p.tagged.map((person) => esc(person.full_name || person.name)).join(", ")}</span>`
+      ? `<span class="byline-with">is with</span>${p.tagged.map((person) => {
+        const taggedName = person.username
+          ? `<a href="profile.html?u=${encodeURIComponent(person.username)}">${esc(person.full_name || person.name)}</a>`
+          : esc(person.full_name || person.name);
+        return `<strong>${taggedName}</strong>`;
+      }).join("")}`
       : "";
     const sh = p.shared;
     return `<article class="card post" data-id="${p.id}">
       <header class="post-head">${avatarHTML(p.author)}
-        <div class="post-who"><b>${esc(name)}${verified(p.author)}</b>${tagged}<span>${esc(p.time)} · ${ic("globe", 12)}</span></div>
+        <div class="post-who"><div class="post-byline"><strong>${authorName}${verified(p.author)}</strong>${tagged}</div><span class="post-meta">${esc(p.time)} · ${ic("globe", 12)}</span></div>
         ${own ? `<button class="icon-btn sm" data-act="delete" title="Delete post" aria-label="Delete post">${ic("trash", 18)}</button>` : ""}
       </header>
       ${p.content ? `<div class="post-text ${!p.media.length && !sh && p.content.length < 90 ? "big" : ""}">${esc(p.content)}</div>` : ""}
-      ${sh ? `<div class="shared"><div class="post-head">${avatarHTML(sh.author)}<div class="post-who"><b>${esc(sh.author.name)}${verified(sh.author)}</b><span>${esc(sh.time)} · ${ic("globe", 12)}</span></div></div><div class="post-text">${esc(sh.content)}</div>${mediaHTML(sh.media)}</div>` : ""}
+      ${sh ? `<div class="shared"><div class="post-head">${avatarHTML(sh.author)}<div class="post-who"><div class="post-byline"><strong>${esc(sh.author.name)}${verified(sh.author)}</strong></div><span class="post-meta">${esc(sh.time)} · ${ic("globe", 12)}</span></div></div><div class="post-text">${esc(sh.content)}</div>${mediaHTML(sh.media)}</div>` : ""}
       ${mediaHTML(p.media)}
-      <div class="stats"><span class="rx">${tops.map((t) => `<i class="rx-${t}" title="${LABEL[t] || "Reaction"}">${ic(REACTION_ICONS[t], 14)}</i>`).join("")}${total ? `<em>${total.toLocaleString()}</em>` : ""}</span>
+      <div class="stats"><span class="rx">${tops.map((t) => `<i>${RX.icon(t, 22)}</i>`).join("")}${total ? `<em>${total.toLocaleString()}</em>` : ""}</span>
         <span>${cc ? `<button class="link" data-act="comment">${cc} comment${cc === 1 ? "" : "s"}</button>` : ""}${p.shares ? ` · ${p.shares} share${p.shares === 1 ? "" : "s"}` : ""}</span></div>
       <div class="actions">
-        <div class="act-wrap"><button class="act ${p.mine ? "on" : ""}" data-act="like">${p.mine ? `<span class="reaction-selected rx-${p.mine}">${ic(REACTION_ICONS[p.mine], 20)}</span> ${LABEL[p.mine]}` : `${ic("like", 20)} Like`}</button>
-          <div class="react-pop" aria-label="Choose a reaction">${Object.keys(REACTION_ICONS).map((t) => `<button class="react-${t}" data-act="react" data-type="${t}" title="${LABEL[t]}" aria-label="${LABEL[t]}"><span>${ic(REACTION_ICONS[t], 24)}</span><small>${LABEL[t]}</small></button>`).join("")}</div></div>
+        <div class="act-wrap"><button class="act ${p.mine ? "on r-" + p.mine : ""}" data-act="like">${p.mine ? `<span class="em">${RX.icon(p.mine, 22)}</span> ${LABEL[p.mine]}` : `${ic("like", 20)} Like`}</button>
+          <div class="react-pop">${Object.keys(EMOJI).map((t) => `<button data-act="react" data-type="${t}" data-label="${LABEL[t]}" aria-label="${LABEL[t]}">${RX.icon(t, 40)}</button>`).join("")}</div></div>
         <button class="act ${p.open ? "on" : ""}" data-act="comment">${ic("comment", 20)} Comment</button>
         <button class="act" data-act="share">${ic("share", 20)} Share</button>
       </div>
@@ -171,6 +182,17 @@
         <div class="composer-tools"><button class="tool" data-pick="video"><span class="t-video">${ic("video", 22)}</span> Video</button><button class="tool" data-pick="image"><span class="t-photo">${ic("photo", 22)}</span> Photo</button></div></div>` : `<div class="card tab-title"><h2>${ic("watch", 26)} Watch</h2></div>`}
       <div id="feed-list"></div></div>`;
     posts = DEMO_POSTS.map(fromDemo); renderFeed();
+    const comp = col.querySelector(".composer");
+    if (comp && typeof Stories !== "undefined") { const s = document.createElement("div"); s.id = "stories"; comp.after(s); Stories.init({ user, profile, el: s }); }
+    const people = document.createElement("div"); people.id = "people"; document.getElementById("feed-list").before(people);
+    let pt;
+    const showPeople = (val) => { clearTimeout(pt); pt = setTimeout(async () => {
+      const q = (val || "").replace(/[,()%*]/g, " ").trim();
+      if (q.length < 2) { people.innerHTML = ""; return; }
+      const { data } = await sb.from("profiles").select("id,username,full_name,avatar_url").neq("id", user.id).or(`full_name.ilike.%${q}%,username.ilike.%${q}%`).limit(6);
+      people.innerHTML = data && data.length ? `<div class="card"><h4 class="side-title" style="margin:0 0 6px">People</h4>${data.map((p) => `<a class="contact" href="profile.html?u=${encodeURIComponent(p.username)}">${avatarHTML(p)}<span>${esc(p.full_name)} <small class="muted">@${esc(p.username)}</small></span></a>`).join("")}</div>` : "";
+    }, 250); };
+    showPeople(query);
     const list = document.getElementById("feed-list");
 
     list.addEventListener("click", async (e) => {
@@ -194,7 +216,7 @@
     list.addEventListener("touchend", () => clearTimeout(lp));
     document.addEventListener("touchstart", (e) => { if (!e.target.closest(".act-wrap")) document.querySelectorAll(".act-wrap.show").forEach((w) => w.classList.remove("show")); }, { passive: true });
     list.addEventListener("click", (e) => { if (e.target.closest(".react-pop")) setTimeout(() => document.querySelectorAll(".act-wrap.show").forEach((w) => w.classList.remove("show")), 50); });
-    document.getElementById("search-input").addEventListener("input", (e) => { query = e.target.value; renderFeed(); });
+    document.getElementById("search-input").addEventListener("input", (e) => { query = e.target.value; renderFeed(); showPeople(query); });
     refresh();
     sb.channel("feed").on("postgres_changes", { event: "*", schema: "public", table: "posts" }, () => refresh()).subscribe();
   }

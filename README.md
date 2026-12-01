@@ -3,11 +3,11 @@
 A fictional social network built with plain HTML, CSS, vanilla JavaScript and Supabase (static-hosting friendly, works on GitHub Pages).
 
 ## Folder structure
-- `index.html`, `login.html`, `register.html` — pages (`profile.html`, `messages.html` are added in later stages)
-- `css/` — style.css (design system + loader), auth.css, feed.css, responsive.css
-- `js/` — config.js (Supabase keys), app.js (shared helpers/navbar), auth.js, feed.js
+- Pages: `index.html` (feed + stories), `login.html`, `register.html`, `profile.html`, `friends.html`, `messages.html`, `settings.html`
+- `css/` — style, glass, auth, feed, profile, messenger, responsive
+- `js/` — config (Supabase keys), app (shared navbar/helpers), auth, feed, demo-data (default posts), stories, social (friend requests), friends, profile, settings, messenger
 - `sql/supabase_setup.sql` — tables, RLS, storage buckets/policies, realtime
-- `assets/images/ppisbook-logo.png` — your logo (a built-in fallback logo is used if missing)
+- `assets/images/` — `ppisbook-logo.png`, `pfp-1..10.png`, `minghao-photo1..4.png`, `shared-post1.png`
 
 ## Supabase setup
 1. Open your project > **SQL Editor** > **New query**.

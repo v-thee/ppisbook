@@ -13,11 +13,6 @@ const PPIS = (() => {
     bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     like: '<path d="M7 11v9H4v-9z"/><path d="M7 11l4-7c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1 6.5A2 2 0 0 1 18 20H7"/>',
-    love: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.7 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
-    haha: '<circle cx="12" cy="12" r="9"/><path d="M8 9h.01M16 9h.01"/><path d="M7.5 13.5c1.2 4 7.8 4 9 0z"/><path d="M9 17l-1 2M15 17l1 2"/>',
-    wow: '<circle cx="12" cy="12" r="9"/><path d="M8.5 9.5h.01M15.5 9.5h.01"/><ellipse cx="12" cy="15" rx="1.8" ry="2.4"/>',
-    sad: '<circle cx="12" cy="12" r="9"/><path d="M8 10l2 1M16 10l-2 1"/><path d="M8.5 17c1.8-2.7 5.2-2.7 7 0"/><path d="M7 12.5c-1.3 1.6-1.4 3.1-.1 3.7 1.2.5 1.7-.7 1.5-2.1"/>',
-    angry: '<circle cx="12" cy="12" r="9"/><path d="M7.5 9l3 1M16.5 9l-3 1"/><path d="M8.5 16c1.8-2.1 5.2-2.1 7 0"/><path d="M5 5l3 2M19 5l-3 2"/>',
     comment: '<path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4A8 8 0 1 1 20 12z"/>',
     share: '<path d="M14 4l7 6-7 6v-4c-5 0-8 1.5-10 6 .5-6 4-9 10-9z"/>',
     photo: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
@@ -33,6 +28,8 @@ const PPIS = (() => {
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
     check: '<path d="M5 12l4.5 4.5L19 7"/>',
     send: '<path d="M4 12l16-8-6 16-3-7z"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+    userplus: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M19 8v6M16 11h6"/>',
   };
   const ic = (n, s = 24) => `<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ""}</svg>`;
 
@@ -56,7 +53,7 @@ const PPIS = (() => {
   }
 
   const fallbackLogo = () =>
-    '<span class="logo-fallback"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#330072"/><path d="M10 34c5-3 9-3 14 0 5-3 9-3 14 0V15c-5-3-9-3-14 0-5-3-9-3-14 0z" fill="#fff" opacity=".22"/><path d="M17 36V12h9a7 7 0 0 1 0 14h-4" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>PPISBOOK</b></span>';
+    '<span class="logo-fallback"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#330072"/><path d="M10 34c5-3 9-3 14 0 5-3 9-3 14 0V15c-5-3-9-3-14 0-5-3-9-3-14 0z" fill="#fff" opacity=".22"/><path d="M17 36V12h9a7 7 0 0 1 0 14h-4" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>PPISBOOK</b></span>';
 
   function mountLogos() {
     document.querySelectorAll("[data-logo]").forEach((el) => {
@@ -95,7 +92,7 @@ const PPIS = (() => {
 
   function renderNavbar(profile, active) {
     const el = document.getElementById("navbar"); if (!el) return;
-    const tabs = TABS.map(([k, t, i]) => `<a class="nav-link ${active === k ? "active" : ""}" href="index.html${k === "home" ? "" : "?tab=" + k}" title="${t}" aria-label="${t}">${ic(i || k, 26)}</a>`).join("");
+    const tabs = TABS.map(([k, t, i]) => `<a class="nav-link ${active === k ? "active" : ""}" href="${k === "home" ? "index.html" : k === "friends" ? "friends.html" : "index.html?tab=" + k}" title="${t}" aria-label="${t}">${ic(i || k, 26)}</a>`).join("");
     el.innerHTML = `
       <div class="nav-left">
         <a href="index.html" data-logo></a>
@@ -104,7 +101,7 @@ const PPIS = (() => {
       <nav class="nav-center">${tabs}</nav>
       <div class="nav-right">
         <a class="pill" id="create-btn" href="index.html?compose=1" title="Create post">${ic("plus", 20)}<span>Create</span></a>
-        <a class="icon-btn" href="messages.html" title="Messenger" aria-label="Messenger">${ic("msg", 22)}</a>
+        <a class="icon-btn ${active === "messages" ? "on" : ""}" href="messages.html" title="Messenger" aria-label="Messenger">${ic("msg", 22)}<span class="badge hidden" id="msg-badge"></span></a>
         <div class="menu-wrap">
           <button class="icon-btn" id="notif-btn" title="Notifications" aria-label="Notifications">${ic("bell", 22)}<span class="badge hidden" id="notif-badge"></span></button>
           <div class="dropdown wide" id="notif-menu"><h4>Notifications</h4><div id="notif-list"><p class="muted pad">No notifications yet.</p></div></div>
@@ -114,6 +111,8 @@ const PPIS = (() => {
           <div class="dropdown" id="menu">
             <div class="who">${avatarHTML(profile)}<div><b>${esc(profile?.full_name)}</b><small>@${esc(profile?.username)}</small></div></div>
             <a href="profile.html?u=${encodeURIComponent(profile?.username || "")}">${ic("user", 20)} My profile</a>
+            <a href="friends.html">${ic("friends", 20)} Friends</a>
+            <a href="settings.html">${ic("settings", 20)} Settings</a>
             <button id="logout-btn">${ic("out", 20)} Log out</button>
           </div>
         </div>
@@ -154,6 +153,17 @@ const PPIS = (() => {
     sb.channel("notif-" + user.id).on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` }, load).subscribe();
   }
 
+  let _uid = null;
+  async function refreshMsgBadge() {
+    const b = document.getElementById("msg-badge"); if (!b || !_uid) return;
+    const { count } = await sb.from("messages").select("id", { count: "exact", head: true }).neq("sender_id", _uid).is("read_at", null);
+    b.textContent = count > 99 ? "99+" : count || ""; b.classList.toggle("hidden", !count);
+  }
+  function setupMsgBadge(user) {
+    _uid = user.id; refreshMsgBadge();
+    sb.channel("badge-" + user.id).on("postgres_changes", { event: "*", schema: "public", table: "messages" }, refreshMsgBadge).subscribe();
+  }
+
   async function initProtected(active) {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { location.replace("login.html"); return new Promise(() => {}); }
@@ -166,10 +176,11 @@ const PPIS = (() => {
     sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") location.replace("login.html"); });
     renderNavbar(profile, active);
     setupNotifications(session.user);
+    setupMsgBadge(session.user);
     return { user: session.user, profile };
   }
 
-  return { esc, ic, timeAgo, toast, mountLogos, avatarHTML, avFail, hideLoader, getProfile, renderNavbar, initProtected };
+  return { refreshMsgBadge, esc, ic, timeAgo, toast, mountLogos, avatarHTML, avFail, hideLoader, getProfile, renderNavbar, initProtected };
 })();
 window.__t0 = performance.now();
 document.addEventListener("DOMContentLoaded", PPIS.mountLogos);
