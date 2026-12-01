@@ -1,0 +1,55 @@
+/* PPISBOOK — glassmorphism theme + navbar (loaded last so it overrides) */
+body { background: #f4effb; min-height: 100vh; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+  background: radial-gradient(620px 420px at 8% 0%, rgba(138,79,224,.30), transparent 60%),
+              radial-gradient(700px 520px at 100% 12%, rgba(51,0,114,.18), transparent 60%),
+              radial-gradient(640px 520px at 45% 105%, rgba(190,160,240,.38), transparent 60%), #f6f2fc; }
+.card { background: rgba(255,255,255,.64); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.75); box-shadow: 0 8px 28px rgba(51,0,114,.10); transition: box-shadow .25s, transform .25s; }
+.ic { display: block; }
+.avatar { box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.dropdown .avatar, .contact .avatar { box-shadow: none; }
+
+/* navbar */
+.navbar { grid-template-columns: minmax(250px, 1fr) auto minmax(250px, 1fr); background: rgba(255,255,255,.68);
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(255,255,255,.7); box-shadow: 0 4px 24px rgba(51,0,114,.08); }
+.search { position: relative; flex: 1; max-width: 250px; }
+.search-ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--gray-500); display: grid; pointer-events: none; }
+.search input { width: 100%; border: 0; background: rgba(51,0,114,.07); border-radius: 99px; padding: 10px 14px 10px 38px; font-size: 14.5px; color: var(--text); transition: background .2s, box-shadow .2s; }
+.search input:focus { outline: none; background: #fff; box-shadow: 0 0 0 2px rgba(51,0,114,.25); }
+.nav-center { gap: 4px; }
+.nav-link { width: 72px; border-radius: 12px; transition: background .2s, color .2s, transform .15s; }
+.nav-link svg, .icon-btn svg, .dropdown svg { fill: none; }
+.nav-link:hover { background: rgba(51,0,114,.08); color: var(--brand); transform: translateY(-2px); }
+.nav-link:active { transform: scale(.9); }
+.nav-link.active { color: var(--brand); background: rgba(51,0,114,.09); }
+.nav-link.active::after { bottom: -9px; left: 14px; right: 14px; }
+.nav-right { gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--brand), #7a3bd1); color: #fff; font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 99px; box-shadow: 0 4px 14px rgba(51,0,114,.3); transition: transform .15s, box-shadow .2s; }
+.pill:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(51,0,114,.35); color: #fff; }
+.pill:active { transform: scale(.94); }
+.icon-btn { background: rgba(51,0,114,.07); color: var(--text); }
+.icon-btn:hover { background: rgba(51,0,114,.14); color: var(--brand); transform: translateY(-1px); }
+.icon-btn:active { transform: scale(.9); }
+.icon-btn.me { padding: 0; overflow: hidden; }
+.icon-btn.me .avatar, .icon-btn.me .avatar-initial { box-shadow: none; }
+.hidden { display: none !important; }
+.dropdown { background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.8); }
+.dropdown.wide { width: 340px; max-height: 70vh; overflow: auto; }
+.dropdown h4 { margin: 6px 10px 8px; font-size: 18px; color: var(--brand); }
+.notif { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 10px; font-size: 14px; }
+.notif small { display: block; color: var(--gray-500); }
+.notif.unread { background: var(--brand-50); }
+
+@media (max-width: 1100px) { .navbar { grid-template-columns: minmax(200px, 1fr) auto minmax(200px, 1fr); } .nav-link { width: 56px; } .pill span { display: none; } .pill { padding: 10px; } }
+@media (max-width: 800px) {
+  .navbar { grid-template-columns: 1fr auto; }
+  .search { max-width: 170px; }
+  .nav-center { background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid rgba(255,255,255,.8); }
+  .nav-center .nav-link { transform: none; }
+  .nav-link.active::after { top: 0; bottom: auto; }
+  .nav-left a[data-logo] .logo-fallback b { display: none; }
+  .dropdown.wide { width: auto; }
+}
+@media (max-width: 480px) { .search { display: none; } .nav-right { gap: 6px; } }

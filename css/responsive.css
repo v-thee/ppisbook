@@ -1,0 +1,20 @@
+/* PPISBOOK — responsive rules */
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 220px minmax(0, 1fr); }
+  .layout > .sidebar.right { display: none; }
+  .nav-link { width: 64px; }
+}
+@media (max-width: 800px) {
+  :root { --nav-h: 56px; }
+  .navbar { grid-template-columns: auto 1fr; padding: 0 10px; }
+  .nav-center { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; background: #fff; box-shadow: 0 -2px 10px rgba(51,0,114,.1); justify-content: space-around; z-index: 150; }
+  .nav-center .nav-link { flex: 1; width: auto; height: 56px; border-radius: 0; }
+  .nav-link.active::after { bottom: auto; top: 0; }
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 10px 10px 76px; }
+  .layout > .sidebar { display: none; }
+  .logo-img { height: 34px; }
+  .dropdown { position: fixed; left: 10px; right: 10px; width: auto; top: 62px; }
+}
+@media (max-width: 420px) {
+  .loader-word { font-size: 24px; }
+}

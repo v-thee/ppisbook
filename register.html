@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up — PPISBOOK</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="loader">
+    <div class="book"><div class="cover"></div><div class="spine"></div><div class="page"></div><div class="page"></div><div class="page"></div><div class="p-letter">P</div></div>
+    <div class="loader-word"><span style="animation-delay:.1s">P</span><span style="animation-delay:.18s">P</span><span style="animation-delay:.26s">I</span><span style="animation-delay:.34s">S</span><span style="animation-delay:.42s">B</span><span style="animation-delay:.5s">O</span><span style="animation-delay:.58s">O</span><span style="animation-delay:.66s">K</span></div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-tag">Connecting people, one page at a time</div>
+  </div>
+
+  <main class="auth-page">
+    <section class="auth-hero">
+      <div data-logo></div>
+      <h1>Join PPISBOOK today.</h1>
+      <p>Create your profile, add friends, post photos and videos, and message anyone instantly.</p>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2>Create your account</h2>
+        <p class="sub">It only takes a minute.</p>
+        <div id="form-msg" class="form-msg"></div>
+        <form id="register-form" novalidate>
+          <div class="field"><label for="full_name">Full name</label><input class="input" id="full_name" name="full_name" autocomplete="name" placeholder="Juan Dela Cruz"></div>
+          <div class="field"><label for="username">Username</label><input class="input" id="username" name="username" autocomplete="username" placeholder="juan.delacruz"><div class="hint">3–20 characters: letters, numbers, _ or .</div></div>
+          <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="row-2">
+            <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="Min. 6 characters"></div>
+            <div class="field"><label for="confirm">Confirm</label><input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Repeat password"></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Create account</button>
+        </form>
+        <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

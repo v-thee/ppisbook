@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in — PPISBOOK</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="loader">
+    <div class="book"><div class="cover"></div><div class="spine"></div><div class="page"></div><div class="page"></div><div class="page"></div><div class="p-letter">P</div></div>
+    <div class="loader-word"><span style="animation-delay:.1s">P</span><span style="animation-delay:.18s">P</span><span style="animation-delay:.26s">I</span><span style="animation-delay:.34s">S</span><span style="animation-delay:.42s">B</span><span style="animation-delay:.5s">O</span><span style="animation-delay:.58s">O</span><span style="animation-delay:.66s">K</span></div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-tag">Connecting people, one page at a time</div>
+  </div>
+
+  <main class="auth-page">
+    <section class="auth-hero">
+      <div data-logo></div>
+      <h1>Connect with the people who matter.</h1>
+      <p>Share moments, chat in real time, and keep up with friends on PPISBOOK.</p>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="sub">Log in to your PPISBOOK account.</p>
+        <div id="form-msg" class="form-msg"></div>
+        <form id="login-form" novalidate>
+          <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password"></div>
+          <button class="btn btn-primary" type="submit">Log in</button>
+        </form>
+        <p class="auth-alt">New to PPISBOOK? <a href="register.html">Create an account</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
