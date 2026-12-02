@@ -9,8 +9,8 @@
 /* profile */
 .p-top { overflow: hidden; padding: 0; }
 .p-cover { height: 300px; background: linear-gradient(135deg, #330072, #8a4fe0 70%, #c9a8f5) center / cover no-repeat; }
-.p-head { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; padding: 0 24px 20px; margin-top: -64px; }
-.p-avatar { width: 150px !important; height: 150px !important; font-size: 60px !important; border: 5px solid #fff; box-shadow: var(--shadow-lg); object-fit: cover; }
+.p-head { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; padding: 0 24px 20px; }
+.p-avatar { align-self: flex-start; margin-top: -64px; width: 150px !important; height: 150px !important; font-size: 60px !important; border: 5px solid #fff; box-shadow: var(--shadow-lg); object-fit: cover; }
 .p-id { flex: 1; min-width: 200px; padding-bottom: 6px; }
 .p-id h1 { margin: 0; font-size: 28px; }
 .p-id small { color: var(--gray-500); font-size: 15px; }
@@ -44,8 +44,45 @@
 
 @media (max-width: 800px) {
   .p-cover { height: 180px; }
-  .p-head { margin-top: -50px; padding: 0 14px 16px; }
-  .p-avatar { width: 110px !important; height: 110px !important; font-size: 44px !important; }
+  .p-head { padding: 0 14px 16px; }
+  .p-avatar { margin-top: -50px; width: 110px !important; height: 110px !important; font-size: 44px !important; }
   .p-body { grid-template-columns: 1fr; }
   .page { padding: 10px 10px 76px; }
+}
+
+/* profile display extras */
+.p-id h1 { display: flex; align-items: center; gap: 8px; }
+.vf.big { width: 22px; height: 22px; }
+.p-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.tag-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(51,0,114,.08); color: var(--brand); font-weight: 600; font-size: 13px; padding: 4px 11px; border-radius: 99px; }
+.tag-pill#p-followers { background: #fff; border: 1px solid rgba(74,26,148,.16); box-shadow: 0 3px 10px rgba(51,0,114,.08); }
+.tag-pill.muted { color: var(--gray-500); font-weight: 500; }
+.intro em.muted { font-style: normal; font-size: 13px; }
+
+/* settings rows + toggle switch */
+.set-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--soft-line, rgba(51,0,114,.07)); }
+.set-row:last-child { border-bottom: 0; }
+.set-row small { display: block; color: var(--gray-500); margin-top: 2px; }
+.set-row .sel { width: auto; max-width: 210px; flex-shrink: 0; }
+.set-row-custom-count > div { flex: 1; min-width: 220px; }
+.custom-follower-form { display: flex; align-items: center; gap: 8px; }
+.custom-follower-form .input { width: 140px; }
+.upload-progress { padding: 12px 14px; margin: 12px 0 2px; border: 1px solid rgba(74,26,148,.12); border-radius: 14px; background: rgba(255,255,255,.72); }
+.upload-progress-label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 13px; color: var(--gray-500); }
+.upload-progress-label strong { color: var(--brand); }
+.upload-progress progress { display: block; width: 100%; height: 10px; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: rgba(74,26,148,.12); }
+.upload-progress progress::-webkit-progress-bar { background: rgba(74,26,148,.12); border-radius: 99px; }
+.upload-progress progress::-webkit-progress-value { background: linear-gradient(90deg, #4a1a94, #9b70df); border-radius: 99px; transition: width .15s ease; }
+.upload-progress progress::-moz-progress-bar { background: linear-gradient(90deg, #4a1a94, #9b70df); border-radius: 99px; }
+.switch { position: relative; width: 50px; height: 30px; flex-shrink: 0; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 2; }
+.switch span { position: absolute; inset: 0; border-radius: 99px; background: rgba(51,0,114,.16); transition: background .25s; }
+.switch span::before { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.22); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.switch input:checked + span { background: linear-gradient(135deg, #4a1a94, #8a4fe0); }
+.switch input:checked + span::before { transform: translateX(20px); }
+.switch input:focus-visible + span { outline: 2px solid #8a4fe0; outline-offset: 2px; }
+@media (max-width: 800px) {
+  .set-row { flex-wrap: wrap; }
+  .custom-follower-form { width: 100%; }
+  .custom-follower-form .input { flex: 1; min-width: 0; }
 }

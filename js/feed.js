@@ -33,7 +33,9 @@
   /* ---------- Post model ---------- */
   function fromDemo(d, i) {
     const u = DEMO_USERS[d.user];
-    return { id: "demo-" + i, demo: true, author: u, time: d.time, content: d.text,
+    const timeMatch = /^(\d+)(m|h|d)$/.exec(d.time);
+    const ageMs = timeMatch ? Number(timeMatch[1]) * ({ m: 60000, h: 3600000, d: 86400000 }[timeMatch[2]]) : 0;
+    return { id: "demo-" + i, demo: true, author: u, time: d.time, createdAt: Date.now() - ageMs, content: d.text,
       media: (d.photos || []).map((url) => ({ url, type: "image" })), shared: d.shared ? { author: d.shared.author, time: d.shared.time, content: d.shared.text, media: (d.shared.photos || []).map((url) => ({ url, type: "image" })) } : null,
       base: d.likes, tops: d.tops, mine: null, shares: d.shares, cextra: d.cextra || 0,
       tagged: (d.tagged || []).map((id) => DEMO_USERS[id]).filter(Boolean),
@@ -42,7 +44,7 @@
   function fromRow(r) {
     const rs = r.reactions || [], mine = rs.find((x) => x.user_id === user.id), others = rs.filter((x) => x.user_id !== user.id);
     const cnt = {}; others.forEach((x) => (cnt[x.type] = (cnt[x.type] || 0) + 1));
-    return { id: r.id, demo: false, author: r.profiles || { full_name: "Unknown" }, time: timeAgo(r.created_at), content: r.content,
+    return { id: r.id, demo: false, author: r.profiles || { full_name: "Unknown" }, time: timeAgo(r.created_at), createdAt: new Date(r.created_at).getTime(), content: r.content,
       media: (r.post_media || []).sort((a, b) => a.created_at.localeCompare(b.created_at)).map((m) => ({ url: m.url, type: m.media_type })),
       shared: null, base: others.length, tops: Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]), mine: mine ? mine.type : null, shares: 0, cextra: 0,
       commentCount: r.comments?.[0]?.count || 0, comments: [], loaded: false, open: false };
@@ -59,7 +61,8 @@
     const old = new Map(posts.map((p) => [p.id, p]));
     const real = (await loadReal()).map((p) => { const o = old.get(p.id); if (o) { p.open = o.open; p.comments = o.comments; p.loaded = o.loaded; } return p; });
     const demo = posts.filter((p) => p.demo);
-    posts = [...real, ...(demo.length ? demo : DEMO_POSTS.map(fromDemo))];
+    const demoPosts = demo.length ? demo : DEMO_POSTS.map(fromDemo);
+    posts = [...real, ...demoPosts].sort((a, b) => b.createdAt - a.createdAt);
     renderFeed();
   }
 
@@ -181,7 +184,7 @@
         <div class="composer-row">${avatarHTML(profile)}<button class="composer-input" id="open-composer">What's on your mind, ${esc(firstName)}?</button></div>
         <div class="composer-tools"><button class="tool" data-pick="video"><span class="t-video">${ic("video", 22)}</span> Video</button><button class="tool" data-pick="image"><span class="t-photo">${ic("photo", 22)}</span> Photo</button></div></div>` : `<div class="card tab-title"><h2>${ic("watch", 26)} Watch</h2></div>`}
       <div id="feed-list"></div></div>`;
-    posts = DEMO_POSTS.map(fromDemo); renderFeed();
+    posts = DEMO_POSTS.map(fromDemo).sort((a, b) => b.createdAt - a.createdAt); renderFeed();
     const comp = col.querySelector(".composer");
     if (comp && typeof Stories !== "undefined") { const s = document.createElement("div"); s.id = "stories"; comp.after(s); Stories.init({ user, profile, el: s }); }
     const people = document.createElement("div"); people.id = "people"; document.getElementById("feed-list").before(people);

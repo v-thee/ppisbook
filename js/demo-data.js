@@ -2,8 +2,8 @@
 // Profile pictures and shared post images use the .jpg assets in assets/images/.
 const IMG = (n) => `assets/images/${n}`;
 const DEMO_USERS = {
-  ares:     { name: "Ares Fajardo",           username: "ares-fajardo", avatar_url: IMG("ashe-ares-pfp.jpg") },
-  ashe:     { name: "Ashe Cervantes",         username: "ashe-cervantes", avatar_url: IMG("ashe-ares-pfp.jpg") },
+  ares:     { name: "Ares Fajardo",           username: "kuyajays", followers_count: 5600, avatar_url: IMG("ashe-ares-pfp.jpg") },
+  ashe:     { name: "Ashe Cervantes",         username: "asheen", followers_count: 5000, avatar_url: IMG("ashe-ares-pfp.jpg") },
   mady:     { name: "Mady Perez",              avatar_url: IMG("mady-pfp.jpg") },
   regina:   { name: "Regina George",           avatar_url: IMG("regina-pfp.jpg") },
   karen:    { name: "Kylie Tuazon",             avatar_url: IMG("kylie-pfp.jpg") },

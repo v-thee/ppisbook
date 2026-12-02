@@ -10,8 +10,13 @@ const Stories = (() => {
     if (typeof DEMO_USERS === "undefined") return [];
     const mk = (key, hrs, caption, img) => { const u = DEMO_USERS[key], now = Date.now();
       return { user: u, own: false, demo: true, items: [{ demo: true, media_url: img || u.avatar_url, caption, created_at: new Date(now - hrs * 36e5).toISOString(), expires_at: new Date(now + (24 - hrs) * 36e5).toISOString() }] }; };
-    return [mk("mady", 2, "Study date ☕📚"), mk("nadine", 4, "Golden hour 🌅"), mk("minghao", 5, "Fresh from the shoot 📸", "assets/images/minghao-photo1.png"),
-      mk("regina", 7, "Outfit check 💅"), mk("council", 9, "Foundation Week starts Friday! 💜")];
+    return [
+      mk("mady", 2, "Study date ☕📚", "assets/images/mady-story.jpg"),
+      mk("nadine", 4, "Golden hour 🌅", "assets/images/nadine-story.jpg"),
+      mk("minghao", 5, "Fresh from the shoot 📸", "assets/images/minghao-story.jpg"),
+      mk("regina", 7, "Outfit check 💅", "assets/images/regina-story.jpg"),
+      mk("council", 9, "Foundation Week starts Friday! 💜", "assets/images/ssc-stort.jpg"),
+    ];
   }
 
   async function load() {

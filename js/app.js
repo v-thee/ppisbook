@@ -29,6 +29,7 @@ const PPIS = (() => {
     check: '<path d="M5 12l4.5 4.5L19 7"/>',
     send: '<path d="M4 12l16-8-6 16-3-7z"/>',
     settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+    heart: '<path d="M12 20.5C5 15.5 3.5 12.5 3.5 9.8c0-2.4 1.9-4.3 4.3-4.3 1.6 0 3.2.9 4.2 2.4 1-1.5 2.6-2.4 4.2-2.4 2.4 0 4.3 1.9 4.3 4.3 0 2.7-1.5 5.7-8.5 10.7z"/>',
     userplus: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M19 8v6M16 11h6"/>',
   };
   const ic = (n, s = 24) => `<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ""}</svg>`;
@@ -135,7 +136,7 @@ const PPIS = (() => {
     });
   }
 
-  const NOTIF_TEXT = { friend_request: "sent you a friend request", friend_accept: "accepted your friend request", reaction: "reacted to your post", comment: "commented on your post", message: "sent you a message" };
+  const NOTIF_TEXT = { friend_request: "sent you a friend request", friend_accept: "accepted your friend request", reaction: "reacted to your post", comment: "commented on your post", message: "sent you a message", follow: "started following you" };
   function setupNotifications(user) {
     const badge = document.getElementById("notif-badge"), list = document.getElementById("notif-list");
     async function load() {
@@ -156,7 +157,7 @@ const PPIS = (() => {
   let _uid = null;
   async function refreshMsgBadge() {
     const b = document.getElementById("msg-badge"); if (!b || !_uid) return;
-    const { count } = await sb.from("messages").select("id", { count: "exact", head: true }).neq("sender_id", _uid).is("read_at", null);
+    const { data: count } = await sb.rpc("unread_message_count");
     b.textContent = count > 99 ? "99+" : count || ""; b.classList.toggle("hidden", !count);
   }
   function setupMsgBadge(user) {

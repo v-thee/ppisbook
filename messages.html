@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Messenger — PPISBOOK</title>
-  <script src="js/loader.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/feed.css">
-  <link rel="stylesheet" href="css/messenger.css">
+  <link rel="stylesheet" href="css/messenger.css?v=20261202">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/glass.css">
 </head>
@@ -23,7 +22,8 @@
 
   <main class="msgr" id="msgr">
     <section class="card conv-pane">
-      <div class="pane-head"><h2>Chats</h2><button class="icon-btn" id="new-chat" title="New message" aria-label="New message"></button></div>
+      <div class="pane-head"><h2>Chats</h2>
+        <div class="btns"><button class="icon-btn" id="new-group" title="New group chat" aria-label="New group chat"></button><button class="icon-btn" id="new-chat" title="New message" aria-label="New message"></button></div></div>
       <div class="pane-search"><input id="conv-search" type="search" placeholder="Search Messenger" autocomplete="off"></div>
       <div id="conv-list" class="conv-list"></div>
     </section>
@@ -34,9 +34,11 @@
         <div class="chat-head">
           <button class="icon-btn back-btn" id="back-btn" aria-label="Back to chats"></button>
           <div id="chat-who" class="chat-who"></div>
+          <button class="icon-btn hidden" id="info-btn" title="Group info" aria-label="Group info"></button>
         </div>
         <div id="msgs" class="msgs"></div>
         <div id="attach-prev" class="attach-prev"></div>
+        <div id="ctx-bar" class="ctx-bar hidden"></div>
         <form id="send-form" class="composer-bar">
           <button type="button" class="tool-ic" id="att-img" title="Send a photo" aria-label="Send a photo"></button>
           <button type="button" class="tool-ic" id="att-vid" title="Send a video" aria-label="Send a video"></button>
@@ -49,6 +51,7 @@
     </section>
   </main>
 
+  <!-- new message -->
   <div class="modal" id="new-modal">
     <div class="modal-box card" role="dialog" aria-label="New message">
       <div class="modal-head"><h3>New message</h3><button class="icon-btn sm" id="new-close" aria-label="Close"></button></div>
@@ -57,9 +60,36 @@
     </div>
   </div>
 
+  <!-- new group -->
+  <div class="modal" id="group-modal">
+    <div class="modal-box card" role="dialog" aria-label="New group chat">
+      <div class="modal-head"><h3>New group chat</h3><button class="icon-btn sm" id="g-close" aria-label="Close"></button></div>
+      <input class="input" id="g-name" placeholder="Group name" maxlength="60" autocomplete="off">
+      <div id="g-chips" class="chips"></div>
+      <input class="input" id="g-search" placeholder="Search people to add" autocomplete="off" style="margin-top:10px">
+      <div id="g-results" class="user-results"></div>
+      <p class="muted g-hint" id="g-hint">Pick at least 2 people.</p>
+      <button class="btn btn-primary" id="g-create" disabled style="width:100%;padding:12px">Create group</button>
+    </div>
+  </div>
+
+  <!-- group info -->
+  <div class="modal" id="info-modal">
+    <div class="modal-box card" role="dialog" aria-label="Group info">
+      <div class="modal-head"><h3>Group info</h3><button class="icon-btn sm" id="i-close" aria-label="Close"></button></div>
+      <div class="rename-row"><input class="input" id="i-name" maxlength="60" placeholder="Group name"><button class="btn btn-soft" id="i-save">Save</button></div>
+      <h4 class="info-h">Members</h4>
+      <div id="i-members" class="user-results"></div>
+      <button class="btn btn-soft" id="i-add-toggle" style="width:100%;margin-top:8px"></button>
+      <div id="i-add" class="hidden"><input class="input" id="i-search" placeholder="Search people to add" autocomplete="off" style="margin-top:8px"><div id="i-results" class="user-results"></div></div>
+      <button class="btn btn-danger" id="i-leave" style="width:100%;margin-top:14px">Leave group</button>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/messenger.js"></script>
+  <script src="js/reactions.js"></script>
+  <script src="js/messenger.js?v=20261202"></script>
 </body>
 </html>

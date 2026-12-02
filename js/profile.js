@@ -24,11 +24,51 @@
   document.title = p.full_name + " — PPISBOOK";
   const own = !isDemoProfile && p.id === user.id;
   let rel = own || isDemoProfile ? null : await Social.relation(user.id, p.id);
+  let followers = isDemoProfile ? (demoUser.followers_count || 0) : 0, following = false;
+  if (!isDemoProfile) {
+    const [followerResult, followResult] = await Promise.all([
+      sb.from("follows").select("follower_id", { count: "exact", head: true }).eq("following_id", p.id),
+      own ? Promise.resolve({ data: null, error: null }) : sb.from("follows").select("follower_id").eq("follower_id", user.id).eq("following_id", p.id).maybeSingle(),
+    ]);
+    if (followerResult.error) toast("Could not load followers: " + followerResult.error.message, "error");
+    else followers = followerResult.count || 0;
+    if (followResult.error) toast("Could not load follow status: " + followResult.error.message, "error");
+    else following = !!followResult.data;
+  }
+  const compact = (n) => {
+    const format = (value) => value.toFixed(1).replace(/\.0$/, "");
+    if (n >= 1000000) return format(n / 1000000) + "m";
+    if (n >= 1000) {
+      const thousands = n / 1000;
+      return thousands >= 999.95 ? "1m" : format(thousands) + "k";
+    }
+    return String(n);
+  };
+  const displayFollowers = () => p.custom_followers_count == null ? followers : Number(p.custom_followers_count);
+  const followersText = () => `${compact(displayFollowers())} follower${displayFollowers() === 1 ? "" : "s"}`;
+  const showFollowers = p.show_followers !== false;
+  const showRel = p.show_relationship !== false;
+  const followBtn = () => `<button class="btn ${following ? "btn-soft" : "btn-primary"}" data-act="follow">${following ? ic("check", 18) + " Following" : ic("plus", 18) + " Follow"}</button>`;
+  async function toggleFollow(b) {
+    b.disabled = true;
+    try {
+      if (following) {
+        const { error } = await sb.from("follows").delete().eq("follower_id", user.id).eq("following_id", p.id);
+        if (error) throw error; following = false; followers = Math.max(0, followers - 1);
+      } else {
+        const { error } = await sb.from("follows").insert({ follower_id: user.id, following_id: p.id });
+        if (error) throw error; following = true; followers += 1;
+        sb.from("notifications").insert({ user_id: p.id, actor_id: user.id, type: "follow" }).then(() => {});
+      }
+      document.getElementById("p-actions").innerHTML = actionsHTML();
+      const fc = document.getElementById("p-followers"); if (fc) fc.textContent = followersText();
+    } catch (err) { toast(err.message || "Could not update follow", "error"); b.disabled = false; }
+  }
 
   function actionsHTML() {
     if (own) return `<a class="btn btn-primary" href="settings.html">${ic("settings", 18)} Edit profile</a>`;
     if (isDemoProfile) return "";
-    const msg = `<a class="btn btn-soft" href="messages.html?u=${encodeURIComponent(p.username)}">${ic("msg", 18)} Message</a>`;
+    const msg = `<a class="btn btn-soft" href="messages.html?u=${encodeURIComponent(p.username)}">${ic("msg", 18)} Message</a>` + followBtn();
     if (rel.state === "friends") return `<button class="btn btn-soft" data-act="unfriend">${ic("check", 18)} Friends</button>${msg}`;
     if (rel.state === "sent") return `<button class="btn btn-soft" data-act="cancel">Cancel request</button>${msg}`;
     if (rel.state === "received") return `<button class="btn btn-primary" data-act="accept">Confirm request</button><button class="btn btn-soft" data-act="cancel">Delete</button>${msg}`;
@@ -43,7 +83,8 @@
       <div class="p-cover" style="${p.cover_url ? `background-image:url('${esc(p.cover_url)}')` : ""}"></div>
       <div class="p-head">
         ${avatarHTML(p, "p-avatar")}
-        <div class="p-id"><h1>${esc(p.full_name)}</h1><small>@${esc(p.username)}</small></div>
+        <div class="p-id"><h1>${esc(p.full_name)}${p.is_public_figure ? `<span class="vf big" title="Public figure">${ic("check", 14)}</span>` : ""}</h1><small>@${esc(p.username)}</small>
+          <div class="p-tags">${p.is_public_figure ? `<span class="tag-pill">${ic("globe", 14)} Public figure</span>` : ""}${showFollowers || own ? `<span class="tag-pill" id="p-followers">${followersText()}</span>${own && !showFollowers ? '<span class="tag-pill muted">Hidden from others</span>' : ""}` : ""}</div></div>
         <div class="p-actions" id="p-actions">${actionsHTML()}</div>
       </div>
     </section>
@@ -52,6 +93,7 @@
         <h3>Intro</h3>
         ${p.bio ? `<p>${esc(p.bio)}</p>` : own ? `<p class="muted">Add a bio in Settings.</p>` : ""}
         ${p.location ? `<p>${ic("globe", 18)}<span>Lives in ${esc(p.location)}</span></p>` : ""}
+        ${p.relationship_status && (showRel || own) ? `<p>${ic("heart", 18)}<span>${esc(p.relationship_status)}${own && !showRel ? ' <em class="muted">(hidden from others)</em>' : ""}</span></p>` : ""}
         ${joined ? `<p>${ic("events", 18)}<span>Joined ${esc(joined)}</span></p>` : isDemoProfile ? `<p class="muted">Demo profile</p>` : ""}
         ${own ? `<p>${ic("user", 18)}<span>${esc(p.email || "")}</span></p>` : ""}
       </aside>
@@ -61,6 +103,7 @@
   document.getElementById("p-actions").addEventListener("click", async (e) => {
     const b = e.target.closest("[data-act]"); if (!b) return;
     const act = b.dataset.act;
+    if (act === "follow") return toggleFollow(b);
     if (act === "unfriend" && !confirm(`Remove ${p.full_name} from your friends?`)) return;
     b.disabled = true;
     try {
@@ -92,7 +135,7 @@
       <div class="stats"><span class="rx">${tops.map((t) => `<i>${RX.icon(t, 22)}</i>`).join("")}${rx.length ? `<em>${rx.length}</em>` : ""}</span><span>${cc ? `${cc} comment${cc === 1 ? "" : "s"}` : ""}</span></div>
     </article>`;
   }
-  function demoPostHTML(d, i) {
+  function demoPostHTML(d, index) {
     const author = DEMO_USERS[d.user];
     const authorLink = `<a href="profile.html?u=${encodeURIComponent(author.username)}">${esc(author.name)}</a>`;
     const tagged = (d.tagged || []).map((key) => DEMO_USERS[key]).filter(Boolean);
@@ -101,7 +144,7 @@
     ).join("");
     const media = (d.photos || []).map((url) => ({ url, media_type: "image" }));
     const comments = (d.comments?.length || 0) + (d.cextra || 0);
-    return `<article class="card post" data-id="demo-${i}">
+    return `<article class="card post" data-id="demo-${index}">
       <header class="post-head">${avatarHTML(author)}<div class="post-who">
         <div class="post-byline"><strong>${authorLink}</strong>${tagged.length ? `<span class="byline-with">is with</span>${taggedHTML}` : ""}</div>
         <span class="post-meta">${esc(d.time)} · ${ic("globe", 12)}</span></div>
@@ -126,8 +169,7 @@
     const { data, error } = await sb.from("posts").select("id,content,created_at,post_media(url,media_type,created_at),reactions(type),comments(count)")
       .eq("user_id", p.id).order("created_at", { ascending: false }).limit(30);
     if (error) { box.innerHTML = `<div class="card muted">Could not load posts: ${esc(error.message)}</div>`; return; }
-    const cards = data.map(postHTML);
-    if (demoPosts.length) cards.unshift(...demoPosts.map(({ post, index }) => demoPostHTML(post, index)));
+    const cards = [...data.map(postHTML), ...demoPosts.map(({ post, index }) => demoPostHTML(post, index))];
     box.innerHTML = cards.length ? cards.join("") : `<div class="card empty">${ic("photo", 40)}<h3>No posts yet</h3><p>${own ? "Share something from the Home page." : "Nothing here yet."}</p></div>`;
   }
   document.getElementById("p-posts").addEventListener("click", async (e) => {
